@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="../static/css/style.css" rel="stylesheet">
+    <title>Login</title>
+</head>
+<body>
+    <div class="topnav">
+        {% if current_user.is_authenticated %}
+        <a href="logout">Log out</a>
+        {% endif %}
+        <a href="#">About</a>
+        <a class="active">Edit</a>
+        <a href="{{ url_for('home') }}">Home</a>
+    </div>
+    <div class="login-container">
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <p><label class="label">{{ form.email.label }}</label></p>
+          <p>{{ form.email() }}</p><br>
+          <p><label class="label">{{ form.password.label }}</label></p>
+          <p>{{ form.password() }}</p><br>
+          <p style="text-align: center"><button class="my-button" type="submit">LogIn</button></p>
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            {% for message in messages %}
+            <p>{{ message }}</p>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+        </form>
+    </div>
+</body>
+</html>

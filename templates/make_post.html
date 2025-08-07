@@ -1,0 +1,32 @@
+<!--This HTML file is to create Blogs-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="../static/css/style.css" rel="stylesheet">
+    {{ ckeditor.load() }}
+    <title>Create</title>
+</head>
+<body>
+    <div class="topnav">
+        <a href="#">About</a>
+        <a href="{{ url_for('blogs') }}">Edit</a>
+        <a href="{{ url_for('home') }}">Home</a>
+    </div>
+    <h1 style="text-align: center">Create A Post</h1>
+    <div class="form-create">
+    <form method="post">
+        {{ form.hidden_tag() }}
+        <p><label class="label">{{ form.title.label.text }}</label><br> <br>{{ form.title(size=100, class_="title_input") }}</p>
+        <p><label class="label">{{ form.body.label.text }}</label> <br><br>{{ ckeditor.config(name="body") }} {{ form.body() }}</p>
+        <p><label class="label">Choose a tag:</label><br><br>
+            <input type="checkbox" name="1" value="Other">Other</input>
+            <input type="checkbox" name ="2" value="Lifestyle">Lifestyle</input>
+            <input type="checkbox" name ="3" value="Tech">Tech</input>
+            <input type="checkbox" name ="4" value="AI">AI</input>
+           </p>
+        <p><button type="submit" class="my-button">Submit</button></p>
+    </form>
+    </div>
+</body>
+</html>

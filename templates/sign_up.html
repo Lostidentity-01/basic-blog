@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign_up</title>
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <p><label class="label">{{ form.name.label }}</label></p>
+          <p>{{ form.name() }}</p><br>
+          <p><label class="label">{{ form.email.label }}</label></p>
+          <p>{{ form.email() }}</p><br>
+          <p><label class="label">{{ form.password.label }}</label></p>
+          <p>{{ form.password() }}</p><br>
+          <p style="text-align: center"><button class="my-button" type="submit">LogIn</button></p>
+        </form>
+    </div>
+</body>
+</html>

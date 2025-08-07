@@ -1,0 +1,41 @@
+
+
+{% macro comments(post) %}
+    <form method="post" action="{{ url_for('comment',id=post.id) }}">
+        <input name="comments" id="comments" placeholder="Comment here:" style="border-radius: 5px; margin:5px; width:40%; height: 20px;">
+        <button class="my-button4" type="submit" style="size:15px;">Send</button>
+    </form>
+{% endmacro %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <title>{{post.id}}</title>
+</head>
+<body>
+<div style="align-items: center">
+<div class="post-container">
+    <p><h1>{{ post.title }}</h1></p>
+    <p>{{ post.body }}</p>
+    {% set tags = post.tags.split(',') %}
+    {% for tag in tags -%}<span class="tag">{{tag + " "}}</span>{%- endfor %}
+    <br>
+    <br>
+    {{ comments(post) }}
+    {% if post.comments %}
+    {% for comment in post.comments %}
+        <p>    {{comment.content}}    </p>
+        <p style="font-size: 0.8em;">    by {{comment.by}}     </p>
+            {% if current_user.id == comment.user_id %}
+                <p><a href="{{ url_for('delcom', id=comment.id) }}">Delete</a> </p>
+            {% endif %}
+    <hr>
+    {% endfor %}
+    {% endif %}
+</div>
+</div>
+</body>
+</html>

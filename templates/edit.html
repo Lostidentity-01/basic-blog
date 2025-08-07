@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit</title>
+    <link href="../static/css/style.css" rel="stylesheet">
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.3.0/classic/ckeditor.js"></script>
+</head>
+<body>
+    <div class="topnav">
+        <a href="#">About</a>
+        <a class="active">Edit</a>
+        <a href="{{ url_for('home') }}">Home</a>
+    </div>
+    <div class="form">
+        <form method="post">
+            {{ form.hidden_tag() }}
+        <p><label class="label">{{ form.title.label.text }}</label><br> <br>{{ form.title(size=100, class_="title_input", placeholder=post.title) }}</p>
+        <p><label class="label">{{ form.body.label.text }}</label> <br><br>{{ form.body(id="editor") }}<!--<textarea id="editor" name="body" >{{ form.body.data }}</textarea>--></p>
+        <p><button type="submit" class="my-button">Confirm</button></p>
+        </form>
+    </div>
+    <script>
+    ClassicEditor.create(document.querySelector('#editor'))
+        .catch(error => console.error(error));
+</script>
+</body>
+</html>

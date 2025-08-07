@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div>
+    <form method="post">
+      <label name="email">{{ user.email }}</label><br>
+      <input name="otp" type="text" placeholder="Enter OTP"><br>
+      <button type="submit">Confirm</button>
+    </form>
+    </div>
+    <div>
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for message in messages %}
+        <p>{{ message }}</p>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>
